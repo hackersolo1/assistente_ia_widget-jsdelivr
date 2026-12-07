@@ -264,15 +264,6 @@
                         <h2 class="header-title">Chatbot - ${context.title}</h2>
                     </div>
                 </div>
-                <div class="header-container header-container--right">
-                    <button class="header-close" type="button" aria-label="Minimizar chat" id="closeButton">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 6 6 18" />
-                            <path d="m6 6 12 12" />
-                        </svg>
-                    </button>
-                </div>
             </header>
 
             <div class="message-display" id="messages" role="log" aria-live="polite"></div>
@@ -290,6 +281,7 @@
                 </button>
             </form>
         `;
+
         shadow.appendChild(card);
 
         // Referências
@@ -320,16 +312,16 @@
             inputEl.disabled = sending;
         }
 
-        function saveOnLocalStorage(text, role) {
-            try {
-                const savedChat = localStorage.getItem(STORAGE_KEY);
-                const history = savedChat ? JSON.parse(savedChat) : [];
-                history.push({ text, role });
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-            } catch (error) {
-                console.error('Erro ao salvar no LocalStorage:', error);
-            }
-        }
+        // function saveOnLocalStorage(text, role) {
+        //     try {
+        //         const savedChat = localStorage.getItem(STORAGE_KEY);
+        //         const history = savedChat ? JSON.parse(savedChat) : [];
+        //         history.push({ text, role });
+        //         localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+        //     } catch (error) {
+        //         console.error('Erro ao salvar no LocalStorage:', error);
+        //     }
+        // }
 
         function getOnLocalStorage() {
             try {
@@ -349,7 +341,7 @@
 
             inputEl.value = '';
             addMessage(message, 'user');
-            saveOnLocalStorage(message, 'user');
+            // saveOnLocalStorage(message, 'user');
             setSending(true);
 
             try {
@@ -357,7 +349,7 @@
                 const text = typeof data === 'string' ? data : (data?.response ?? data?.message ?? JSON.stringify(data));
                 if (text) {
                     addMessage(text, 'bot');
-                    saveOnLocalStorage(text, 'bot');
+                    // saveOnLocalStorage(text, 'bot');
                 }
             } catch (error) {
                 addMessage(`Erro ao falar com o assistente: ${error.message || error}`, 'bot');
@@ -373,7 +365,9 @@
             sendMessage(inputEl.value.trim());
         });
 
-        closeButton.addEventListener('click', () => {
+        const header = shadow.querySelector('.header');
+
+        header.addEventListener('click', () => {
             card.classList.toggle('is-collapsed');
             const collapsed = card.classList.contains('is-collapsed');
             closeButton.setAttribute('aria-label', collapsed ? 'Expandir chat' : 'Minimizar chat');
