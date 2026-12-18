@@ -365,6 +365,27 @@
             sendMessage(inputEl.value.trim());
         });
 
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                const actualPlaceholder = inputEl.getAttribute('placeholder');
+
+                if (actualPlaceholder) {
+                    inputEl.value = actualPlaceholder;
+                };
+            };
+
+            if (e.key === 'ArrowDown' && !inputEl.value) {
+                e.preventDefault();
+
+                const actualPlaceholder = inputEl.getAttribute('placeholder');
+                let newPlaceholder = suggestedMessages[Math.floor(Math.random() * suggestedMessages.length)];
+
+                if (newPlaceholder == actualPlaceholder) newPlaceholder = suggestedMessages[Math.floor(Math.random() * suggestedMessages.length)];
+
+                inputEl.setAttribute('placeholder', suggestedMessages[Math.floor(Math.random() * suggestedMessages.length)]);
+            };
+        });
+
         const header = shadow.querySelector('.header');
 
         header.addEventListener('click', () => {
